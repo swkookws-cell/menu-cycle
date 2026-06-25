@@ -5,258 +5,220 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{브랜드명}}_{{메뉴명}}_경영진시연평가</title>
 <style>
-:root{--ink:#1f2733;--muted:#6b7280;--line:#d8dee5;--brand:#7c3aed;--brand-soft:#f1eafc;--accent:#c8a24a;
-  --hl:#ede9fe;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;}
+:root{--ink:#1f2733;--muted:#6b7280;--line:#d8dee5;--brand:#102a43;--brand-soft:#e7edf4;--accent:#c8a24a;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;}
 *{box-sizing:border-box;}
-body{margin:0;background:#5a6470;color:var(--ink);
-  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:14px;}
-.doc-toolbar{position:sticky;top:0;z-index:50;background:#1f2733;display:flex;gap:8px;
-  justify-content:flex-end;padding:10px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);}
-.dt-btn{font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid #44505e;
-  background:#2b3543;color:#e5e9ef;cursor:pointer;} .dt-btn:hover{background:#36424f;}
+body{margin:0;background:#5a6470;color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:14px;}
+.doc-toolbar{position:sticky;top:0;z-index:50;background:#1f2733;display:flex;gap:8px;justify-content:flex-end;padding:10px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.dt-btn{font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid #44505e;background:#2b3543;color:#e5e9ef;cursor:pointer;}
 .dt-btn.primary{background:var(--accent);color:#1f2733;border-color:var(--accent);}
-
 .doc-body{max-width:21cm;margin:24px auto;}
-.doc-sheet{background:#fff;width:21cm;min-height:29.7cm;margin:0 auto 18px;padding:2cm;
-  box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;}
+.doc-sheet{background:#fff;width:21cm;min-height:29.7cm;margin:0 auto 18px;padding:2cm;box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;}
 .sheet-content{flex:1;}
 .doc-head{border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:22px;}
 .doc-head .eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800;text-transform:uppercase;}
-.doc-head h1{margin:6px 0 8px;font-size:24px;font-weight:900;color:var(--brand);letter-spacing:-.02em;}
+.doc-head h1{margin:6px 0 8px;font-size:24px;font-weight:900;color:var(--brand);}
 .doc-head .meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12px;color:var(--muted);}
 .doc-head .meta b{color:var(--ink);}
-h2.sec{font-size:17px;font-weight:900;color:var(--brand);margin:24px 0 12px;
-  padding:8px 12px;background:var(--brand-soft);border-left:5px solid var(--brand);border-radius:0 6px 6px 0;}
+h2.sec{font-size:17px;font-weight:900;color:var(--brand);margin:24px 0 12px;padding:8px 12px;background:var(--brand-soft);border-left:5px solid var(--brand);border-radius:0 6px 6px 0;}
 h3.sub{font-size:14px;font-weight:800;color:var(--ink);margin:16px 0 8px;display:flex;align-items:center;gap:7px;}
 h3.sub::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;}
-p{margin:8px 0;} .muted{color:var(--muted);font-size:12.5px;}
-ul.clean{margin:8px 0;padding-left:20px;} ul.clean li{margin-bottom:5px;}
-
-.sum-card{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin:10px 0;background:#fafafe;}
-.sum-card .sc-h{font-size:13px;font-weight:800;color:var(--brand);margin-bottom:7px;display:flex;align-items:center;gap:7px;}
-dl.kv{display:grid;grid-template-columns:130px 1fr;gap:1px;background:var(--line);
-  border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:12.5px;margin:6px 0;}
-dl.kv dt{background:var(--brand-soft);color:var(--brand);font-weight:700;padding:7px 10px;}
-dl.kv dd{background:#fff;margin:0;padding:7px 10px;}
-table.mini{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;}
-table.mini th,table.mini td{border:1px solid var(--line);padding:5px 8px;text-align:left;}
-table.mini th{background:var(--brand-soft);color:var(--brand);font-weight:700;}
-table.mini td.r{text-align:right;}
-
-/* 블라인드 평가지 */
+p{margin:8px 0;}.muted{color:var(--muted);font-size:12.5px;}
+ul.clean{margin:8px 0;padding-left:20px;}ul.clean li{margin-bottom:5px;}
+table.doc{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;}
+table.doc th,table.doc td{border:1px solid var(--line);padding:7px 9px;text-align:center;}
+table.doc th{background:var(--brand-soft);font-weight:700;color:var(--brand);}
+table.doc td.l{text-align:left;}
+dl.kv{display:grid;grid-template-columns:140px 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px;margin:10px 0;}
+dl.kv dt{background:var(--brand-soft);color:var(--brand);font-weight:700;padding:8px 11px;}
+dl.kv dd{background:#fff;margin:0;padding:8px 11px;}
+.callout{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0;font-size:13px;}
+.callout .lbl{font-size:11px;font-weight:800;color:#b45309;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;}
 .blind-note{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:11px 14px;margin:10px 0;font-size:12.5px;color:#92400e;}
-.eval-form table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;}
-.eval-form th,.eval-form td{border:1px solid var(--line);padding:7px 9px;text-align:center;}
-.eval-form th{background:var(--brand-soft);color:var(--brand);font-weight:700;}
-.eval-form td.lbl{text-align:left;font-weight:700;background:#fafbfc;width:34%;}
-.score-radio{display:flex;gap:9px;justify-content:center;}
-.score-radio label{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);cursor:pointer;gap:2px;}
-.score-radio input{width:16px;height:16px;accent-color:var(--brand);cursor:pointer;}
-.eval-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}
-.eval-meta .f{font-size:12px;}
-.eval-meta .f label{display:block;font-weight:700;color:var(--muted);margin-bottom:3px;}
-.eval-meta input{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12.5px;}
-.eval-comment{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12.5px;min-height:60px;font-family:inherit;margin-top:6px;}
-.total-line{display:flex;justify-content:space-between;align-items:center;background:var(--brand-soft);
-  border-radius:9px;padding:10px 14px;margin-top:10px;font-weight:800;color:var(--brand);}
-.total-line .num{font-size:20px;font-variant-numeric:tabular-nums;}
-.verdict-row{display:flex;gap:16px;margin-top:10px;}
-.verdict-row label{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13px;cursor:pointer;}
-.verdict-row input{width:16px;height:16px;cursor:pointer;}
-.pagefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
-  font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;}
-
-@media print{
-  body{background:#fff;} .doc-toolbar{display:none!important;}
-  .doc-body{margin:0;max-width:none;}
-  .doc-sheet{box-shadow:none;margin:0;width:auto;min-height:auto;padding:0;page-break-after:always;}
-  .doc-sheet:last-child{page-break-after:auto;} @page{size:A4;margin:1.6cm;}
-}
-@media(max-width:22cm){.doc-sheet{width:auto;padding:1.2cm;}.eval-meta{grid-template-columns:1fr;}dl.kv{grid-template-columns:100px 1fr;}}
+.verdict{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--ok);border-radius:0 8px 8px 0;padding:12px 14px;margin:12px 0;}
+.verdict .lbl{font-size:11px;font-weight:800;color:var(--ok);text-transform:uppercase;margin-bottom:4px;}
+/* 점수 입력 매트릭스 */
+.score-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}
+.score-tools button{font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:7px;border:1px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer;}
+.score-tools button.primary{background:var(--brand);color:#fff;}
+table.matrix{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;}
+table.matrix th,table.matrix td{border:1px solid var(--line);padding:5px 6px;text-align:center;}
+table.matrix th{background:var(--brand-soft);color:var(--brand);font-weight:700;}
+table.matrix td.l{text-align:left;font-weight:700;background:#fafbfc;}
+table.matrix input.sc{width:46px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:5px 3px;font-size:12.5px;font-variant-numeric:tabular-nums;}
+table.matrix input.sc:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+table.matrix input.nm{width:88px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:5px 3px;font-size:11.5px;}
+table.matrix .avg{background:#eef4fb;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums;}
+table.matrix tfoot td{background:#f0fdf4;font-weight:800;font-variant-numeric:tabular-nums;}
+table.matrix .delcol{cursor:pointer;color:var(--bad);font-weight:900;font-size:11px;}
+table.matrix select.vd{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:3px;}
+.grand{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;}
+.grand .g-box{flex:1;min-width:130px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:center;background:#fafbfc;}
+.grand .g-box .gl{font-size:11px;color:var(--muted);font-weight:700;}
+.grand .g-box .gv{font-size:22px;font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums;margin-top:3px;}
+.comment-area{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:12.5px;min-height:70px;font-family:inherit;margin-top:6px;}
+.pagefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;}
+@media print{body{background:#fff;}.doc-toolbar{display:none!important;}.doc-body{margin:0;max-width:none;}.doc-sheet{box-shadow:none;margin:0;width:auto;min-height:auto;padding:0;page-break-after:always;}.doc-sheet:last-child{page-break-after:auto;}.score-tools{display:none!important;}.delcol{display:none!important;}@page{size:A4;margin:1.4cm;}}
+@media(max-width:22cm){.doc-sheet{width:auto;padding:1.2cm;}}
 </style>
 </head>
 <body>
 <div id="docToolbar"></div>
 <div class="doc-body">
 
-<!-- PAGE 1: 시연 개요 + 1-1 기획/경쟁사 요약 -->
+<!-- PAGE 1: 시연 개요 + 앞 단계 요약 + 평가 방법 -->
 <section class="doc-sheet">
   <div class="sheet-content">
     <div class="doc-head">
-      <div class="eyebrow">경영진 시연 평가 · 인생푸드 메뉴개발팀</div>
+      <div class="eyebrow">경영진 시연·평가 · 인생푸드 메뉴개발팀</div>
       <h1>{{메뉴명}} 경영진 시연 평가</h1>
-      <div class="meta"><span><b>브랜드</b> {{브랜드명}}</span><span><b>시연일</b> {{시연일}}</span>
-        <span><b>작성</b> 메뉴개발팀장</span><span><b>문서</b> 1 / 4</span></div>
+      <div class="meta"><span><b>브랜드</b> {{브랜드명}}</span><span><b>작성일</b> {{작성일}}</span><span><b>시연일</b> ____________</span><span><b>문서</b> 1 / 3</span></div>
     </div>
-
     <h2 class="sec">1. 시연 개요</h2>
     <dl class="kv">
-      <dt>메뉴명</dt><dd>{{메뉴명}}</dd>
-      <dt>시연 형태</dt><dd>{{실제 매장 제공 형태 — 그릇·양·온도}}</dd>
-      <dt>제공 소요시간</dt><dd>{{조리~제공 시간}}</dd>
-      <dt>참석 경영진</dt><dd>{{대표·본부장 등}}</dd>
+      <dt>시연 메뉴</dt><dd>{{확정 설계안 + 핵심 구성}}</dd>
+      <dt>제공 형태</dt><dd>{{실제 매장 제공 형태 — 그릇·양·온도}}</dd>
+      <dt>조리~제공 시간</dt><dd>{{조리~제공 시간}}</dd>
+      <dt>동반 자료</dt><dd>{{판매가}}원 · 원가율 {{원가율}}% · 마진 {{마진}}원</dd>
+      <dt>참석 평가단</dt><dd>____________ (실제 시연 참석자 기재)</dd>
     </dl>
-
-    <h2 class="sec">2. 사전 검토 요약</h2>
-
-    <div class="sum-card">
-      <div class="sc-h">📝 신메뉴 기획서 요약</div>
-      <dl class="kv">
-        <dt>컨셉</dt><dd>{{컨셉 한 줄}}</dd>
-        <dt>타깃·시간대</dt><dd>{{타깃·식사시간대}}</dd>
-        <dt>목표가/원가율</dt><dd>{{판매가}}원 / {{원가율}}%</dd>
-        <dt>핵심 차별점</dt><dd>{{차별점}}</dd>
-      </dl>
-    </div>
-
-    <div class="sum-card">
-      <div class="sc-h">🏷️ 경쟁사 분석표 요약</div>
-      <table class="mini">
-        <thead><tr><th>경쟁사</th><th>유사메뉴</th><th class="r">가격</th><th>비고</th></tr></thead>
-        <tbody>
-          <tr><td>{{경쟁사1}}</td><td>{{메뉴}}</td><td class="r">{{가격}}원</td><td>{{비고}}</td></tr>
-          <tr><td>{{경쟁사2}}</td><td>{{메뉴}}</td><td class="r">{{가격}}원</td><td>{{비고}}</td></tr>
-          <tr><td>{{경쟁사3}}</td><td>{{메뉴}}</td><td class="r">{{가격}}원</td><td>{{비고}}</td></tr>
-        </tbody>
-      </table>
-      <div class="muted">인사이트: {{핵심 인사이트 1줄}}</div>
-    </div>
-  </div>
-  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>1 / 4</span></div>
-</section>
-
-<!-- PAGE 2: 레시피/원가 요약 -->
-<section class="doc-sheet">
-  <div class="sheet-content">
-    <div class="sum-card">
-      <div class="sc-h">🍳 레시피 설계·테스트 요약</div>
-      <dl class="kv">
-        <dt>확정 설계안</dt><dd>{{설계안 + 핵심 구성}}</dd>
-        <dt>테스트 회차</dt><dd>{{n}}회차 · 최종 1차완성</dd>
-        <dt>최종 관능 평균</dt><dd>{{관능 평균}}/5</dd>
-        <dt>핵심 개선 이력</dt><dd>{{주요 변경 요약}}</dd>
-      </dl>
-    </div>
-
-    <div class="sum-card">
-      <div class="sc-h">📊 원가·수율 검토 요약</div>
-      <dl class="kv">
-        <dt>총 식재료 원가</dt><dd>{{총원가}}원 (수율 반영)</dd>
-        <dt>확정 판매가</dt><dd>{{확정 판매가}}원</dd>
-        <dt>원가율</dt><dd>{{원가율}}%</dd>
-        <dt>마진</dt><dd>{{마진}}원</dd>
-      </dl>
-      <table class="mini">
-        <thead><tr><th>재료</th><th class="r">실사용 원가</th></tr></thead>
-        <tbody>
-          <tr><td>{{재료1}}</td><td class="r">{{원가}}원</td></tr>
-          <tr><td>{{재료2}}</td><td class="r">{{원가}}원</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="sec">3. 시연 평가 항목 (경영진 검토 관점)</h2>
-    <table class="mini">
-      <thead><tr><th>항목</th><th>평가 기준</th></tr></thead>
-      <tbody>
-        <tr><td>맛·식감·향</td><td>간·감칠맛·균형, 목표 텍스처</td></tr>
-        <tr><td>외관·플레이팅</td><td>사진·실물 일치, 양감</td></tr>
-        <tr><td>사업성</td><td>판매가·원가율·예상 수요</td></tr>
-        <tr><td>운영 난이도</td><td>조리 시간·동선·보관성</td></tr>
-        <tr><td>방향 적합성</td><td>컨셉·기존 메뉴와의 정합성</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>2 / 4</span></div>
-</section>
-
-<!-- PAGE 3: 블라인드 신메뉴 평가지 (폼) -->
-<section class="doc-sheet">
-  <div class="sheet-content">
-    <h2 class="sec">4. 블라인드 신메뉴 평가지</h2>
-    <div class="blind-note">
-      🔒 <b>블라인드 평가 안내</b> — 평가자는 메뉴명·가격·기획 의도를 모르는 상태에서 시식 후 아래 항목을 5점 척도로 평가합니다.
-      편향을 줄이기 위해 시료에는 코드(예: 시료 A)만 표기하세요.
-    </div>
-
-    <div class="eval-form" id="evalForm">
-      <div class="eval-meta">
-        <div class="f"><label>평가자 (익명 코드)</label><input id="evName" placeholder="예: 평가자 #1"></div>
-        <div class="f"><label>시료 코드</label><input id="evSample" placeholder="예: 시료 A"></div>
-      </div>
-      <table>
-        <thead><tr><th>평가 항목</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-        <tbody id="evalRows"></tbody>
-      </table>
-      <div class="total-line"><span>합계 점수 (25점 만점)</span><span class="num" id="evTotal">0</span></div>
-
-      <h3 class="sub">자유 평가 의견</h3>
-      <textarea class="eval-comment" id="evComment" placeholder="강점 / 아쉬운 점 / 개선 제안을 자유롭게 적어주세요."></textarea>
-
-      <h3 class="sub">종합 판정</h3>
-      <div class="verdict-row">
-        <label><input type="radio" name="verdict" value="도입"> 도입 추천</label>
-        <label><input type="radio" name="verdict" value="보완"> 보완 후 재검토</label>
-        <label><input type="radio" name="verdict" value="보류"> 보류/부적합</label>
-      </div>
-    </div>
-    <p class="muted" style="margin-top:14px">※ 본 평가지는 평가자 수만큼 인쇄(상단 PDF·인쇄)하거나, 항목 점수를 입력 후 엑셀로 취합할 수 있습니다.</p>
-  </div>
-  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>3 / 4</span></div>
-</section>
-
-<!-- PAGE 4: 평가 취합/결론 -->
-<section class="doc-sheet">
-  <div class="sheet-content">
-    <h2 class="sec">5. 평가 취합 및 결론</h2>
-    <table class="mini">
-      <thead><tr><th>평가자</th><th>맛</th><th>외관</th><th>사업성</th><th>운영</th><th>방향</th><th>합계</th><th>판정</th></tr></thead>
-      <tbody>
-        <tr><td>{{평가자1}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{합계}}</td><td>{{판정}}</td></tr>
-        <tr><td>{{평가자2}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{합계}}</td><td>{{판정}}</td></tr>
-        <tr><td>{{평가자3}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{}}</td><td>{{합계}}</td><td>{{판정}}</td></tr>
-      </tbody>
-    </table>
-    <h3 class="sub">종합 의견</h3>
+    <h2 class="sec">2. 앞 단계 요약</h2>
     <ul class="clean">
-      <li>{{종합 강점}}</li>
-      <li>{{보완 필요 항목}}</li>
+      <li><b>기획(1-1)</b> — {{컨셉·타깃·판매가 1줄}}</li>
+      <li><b>경쟁사</b> — {{가격 포지션·차별점 1줄}}</li>
+      <li><b>레시피(2-1)</b> — {{확정 설계안}}, 회차 테스트 1차완성.</li>
+      <li><b>원가(2-2)</b> — 수율 반영 원가 {{총원가}}원·원가율 {{원가율}}%(목표 충족).</li>
     </ul>
-    <div class="sum-card" style="background:#f1eafc;border-color:#d8c5f5">
-      <div class="sc-h">➡️ 3-2 도입 결정 게이트 권고</div>
-      <div>{{도입/보완/폐기 권고 + 사유}}</div>
-    </div>
-    <p class="muted" style="margin-top:14px">※ 본 평가 결과는 3-2 도입 결정 게이트의 핵심 입력값입니다.</p>
+    <div class="blind-note">🔒 <b>평가 방법</b> — 평가단은 실제 매장 제공 형태로 시식 후, 아래 항목을 <b>5점 척도</b>로 평가합니다. 편향을 줄이려면 시료 코드(예: 시료 A)만 표기하세요. <b>본 평가서의 점수는 실제 시연 결과를 직접 입력</b>해 자동 집계됩니다(예시·가공 점수 아님).</div>
   </div>
-  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>4 / 4</span></div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>1 / 3</span></div>
+</section>
+
+<!-- PAGE 2: 평가단 점수 입력 매트릭스 (인터랙티브) -->
+<section class="doc-sheet">
+  <div class="sheet-content">
+    <h2 class="sec">3. 평가단 점수 입력표 <span style="font-size:12px;font-weight:600;color:var(--muted)">(실제 시연 결과 입력)</span></h2>
+    <p class="muted">각 평가단원 열에 항목별 점수(1~5)를 입력하면 항목 평균·평가자 평균·종합 평균이 자동 계산됩니다. 평가자는 자유롭게 추가/삭제할 수 있습니다.</p>
+    <div class="score-tools">
+      <button class="primary" onclick="addEvaluator()">+ 평가자 추가</button>
+      <button onclick="resetScores()">점수 초기화</button>
+    </div>
+    <table class="matrix" id="scoreMatrix">
+      <thead id="mxHead"></thead>
+      <tbody id="mxBody"></tbody>
+      <tfoot id="mxFoot"></tfoot>
+    </table>
+    <div class="grand">
+      <div class="g-box"><div class="gl">종합 평균 (전 항목·전 평가자)</div><div class="gv" id="gGrand">–</div></div>
+      <div class="g-box"><div class="gl">입력 평가자 수</div><div class="gv" id="gCount">0</div></div>
+      <div class="g-box"><div class="gl">합격선</div><div class="gv" style="font-size:15px">평균 ≥ 3.5</div></div>
+    </div>
+    <p class="muted">※ 점수 척도: 1=매우 미흡 · 2=미흡 · 3=보통 · 4=우수 · 5=매우 우수. 빈 칸은 평균 계산에서 제외됩니다.</p>
+  </div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>2 / 3</span></div>
+</section>
+
+<!-- PAGE 3: 종합 의견 + 3-2 권고 (자동) -->
+<section class="doc-sheet">
+  <div class="sheet-content">
+    <h2 class="sec">4. 종합 의견 및 3-2 권고</h2>
+    <h3 class="sub">평가자 종합 의견 (입력)</h3>
+    <textarea class="comment-area" id="cmtStrength" placeholder="강점 / 호평 요약을 입력하세요."></textarea>
+    <textarea class="comment-area" id="cmtImprove" placeholder="보완 필요 항목 / 개선 제안을 입력하세요."></textarea>
+    <h3 class="sub">판정 집계</h3>
+    <table class="doc">
+      <thead><tr><th>판정</th><th>도입 추천</th><th>보완 후 재검토</th><th>보류/부적합</th></tr></thead>
+      <tbody><tr><td class="l">평가자 수</td><td id="vdIntro">0</td><td id="vdHold">0</td><td id="vdReject">0</td></tr></tbody>
+    </table>
+    <div class="verdict">
+      <div class="lbl">3-2 도입 결정 게이트 권고</div>
+      <div id="recoText">평가단 점수를 입력하면 종합 평균과 판정 집계에 따라 권고가 자동 갱신됩니다.</div>
+    </div>
+    <div class="callout">
+      <div class="lbl">보완 메모(4-1 반영 후보)</div>
+      <textarea class="comment-area" id="cmtFix" style="margin-top:4px" placeholder="예: 간 표준 · 데침 시간 고정 · 곁들임 안내 강화 등"></textarea>
+    </div>
+    <p class="muted" style="margin-top:14px">※ 본 평가 결과(종합 평균·판정·보완)는 3-2 도입 결정 게이트의 입력값으로 연결됩니다.</p>
+  </div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 경영진 시연 평가</span><span>3 / 3</span></div>
 </section>
 
 </div><!-- /doc-body -->
-
 <script>
-/* 블라인드 평가지 점수 라디오 + 합계 */
-var EVAL_ITEMS=["맛·식감·향","외관·플레이팅","사업성","운영 난이도","방향 적합성"];
-function renderEvalRows(){
-  var body=document.getElementById("evalRows"); if(!body)return;
-  body.innerHTML=EVAL_ITEMS.map(function(it,ii){
-    var cells=[1,2,3,4,5].map(function(n){
-      return '<td><input type="radio" name="ev'+ii+'" value="'+n+'" data-item="'+ii+'"></td>';
-    }).join("");
-    return '<tr><td class="lbl">'+it+'</td>'+cells+'</tr>';
+/* 평가 항목: 메뉴 특성에 맞게 수정 가능 */
+var EVAL_ITEMS=["맛(간·감칠맛)","식감·텍스처","향","외관·플레이팅","가격 수용도","재구매 의향"];
+var evaluators=[{name:"평가자 1"},{name:"평가자 2"},{name:"평가자 3"}]; // 실제 평가단으로 이름 수정·추가
+var scores={}; // key: item|eval -> number
+function key(i,e){return i+"|"+e;}
+function renderMatrix(){
+  var head=document.getElementById("mxHead"),body=document.getElementById("mxBody"),foot=document.getElementById("mxFoot");
+  var hcells='<th style="width:30%">평가 항목</th>';
+  evaluators.forEach(function(ev,e){
+    hcells+='<th><input class="nm" value="'+(ev.name||'')+'" oninput="renameEval('+e+',this.value)"><div class="delcol" onclick="delEval('+e+')">✕ 삭제</div></th>';
+  });
+  hcells+='<th class="avg" style="width:64px">항목<br>평균</th>';
+  head.innerHTML='<tr>'+hcells+'</tr>';
+  body.innerHTML=EVAL_ITEMS.map(function(it,i){
+    var cells='<td class="l">'+it+'</td>';
+    evaluators.forEach(function(_,e){
+      var v=scores[key(i,e)]; v=(v===undefined?'':v);
+      cells+='<td><input class="sc" type="number" min="1" max="5" step="1" value="'+v+'" data-i="'+i+'" data-e="'+e+'" oninput="onScore(this)"></td>';
+    });
+    cells+='<td class="avg" id="rowavg-'+i+'">–</td>';
+    return '<tr>'+cells+'</tr>';
   }).join("");
-  body.querySelectorAll('input[type=radio]').forEach(function(r){
-    r.addEventListener("change",updateTotal);
+  var vcells='<td class="l">판정</td>';
+  evaluators.forEach(function(ev,e){
+    var sel=ev.verdict||'';
+    vcells+='<td><select class="vd" onchange="setVerdict('+e+',this.value)">'+
+      '<option value=""'+(sel===''?' selected':'')+'>–</option>'+
+      '<option value="도입"'+(sel==='도입'?' selected':'')+'>도입</option>'+
+      '<option value="보완"'+(sel==='보완'?' selected':'')+'>보완</option>'+
+      '<option value="보류"'+(sel==='보류'?' selected':'')+'>보류</option></select></td>';
   });
+  vcells+='<td class="avg">–</td>';
+  var acells='<td class="l">평가자 평균</td>';
+  evaluators.forEach(function(_,e){acells+='<td id="colavg-'+e+'">–</td>';});
+  acells+='<td class="avg" id="footGrand">–</td>';
+  foot.innerHTML='<tr>'+vcells+'</tr><tr>'+acells+'</tr>';
+  recompute();
 }
-function updateTotal(){
-  var sum=0;
-  EVAL_ITEMS.forEach(function(_,ii){
-    var sel=document.querySelector('input[name="ev'+ii+'"]:checked');
-    if(sel) sum+=parseInt(sel.value);
+function onScore(inp){
+  var i=+inp.dataset.i,e=+inp.dataset.e,v=parseFloat(inp.value);
+  if(isNaN(v)){delete scores[key(i,e)];}
+  else{if(v<1)v=1;if(v>5)v=5;scores[key(i,e)]=v;}
+  recompute();
+}
+function renameEval(e,v){evaluators[e].name=v;}
+function setVerdict(e,v){evaluators[e].verdict=v;recompute();}
+function addEvaluator(){evaluators.push({name:"평가자 "+(evaluators.length+1)});renderMatrix();}
+function delEval(e){if(evaluators.length<=1)return;evaluators.splice(e,1);var ns={};Object.keys(scores).forEach(function(k){var p=k.split("|"),i=+p[0],ee=+p[1];if(ee===e)return;ns[key(i,ee>e?ee-1:ee)]=scores[k];});scores=ns;renderMatrix();}
+function resetScores(){scores={};evaluators.forEach(function(ev){ev.verdict='';});renderMatrix();}
+function avg(arr){return arr.length?arr.reduce(function(a,b){return a+b;},0)/arr.length:null;}
+function fmt(x){return x===null?'–':x.toFixed(2);}
+function recompute(){
+  var all=[];
+  EVAL_ITEMS.forEach(function(_,i){
+    var row=[];evaluators.forEach(function(_,e){var v=scores[key(i,e)];if(v!==undefined){row.push(v);all.push(v);}});
+    var c=document.getElementById('rowavg-'+i);if(c)c.textContent=fmt(avg(row));
   });
-  document.getElementById("evTotal").textContent=sum;
+  evaluators.forEach(function(_,e){
+    var col=[];EVAL_ITEMS.forEach(function(_,i){var v=scores[key(i,e)];if(v!==undefined)col.push(v);});
+    var c=document.getElementById('colavg-'+e);if(c)c.textContent=fmt(avg(col));
+  });
+  var g=avg(all);
+  document.getElementById('gGrand').textContent=fmt(g);
+  var fg=document.getElementById('footGrand');if(fg)fg.textContent=fmt(g);
+  var cnt=evaluators.filter(function(_,e){return EVAL_ITEMS.some(function(_,i){return scores[key(i,e)]!==undefined;});}).length;
+  document.getElementById('gCount').textContent=cnt;
+  var vi=0,vh=0,vr=0;evaluators.forEach(function(ev){if(ev.verdict==='도입')vi++;else if(ev.verdict==='보완')vh++;else if(ev.verdict==='보류')vr++;});
+  document.getElementById('vdIntro').textContent=vi;document.getElementById('vdHold').textContent=vh;document.getElementById('vdReject').textContent=vr;
+  var reco=document.getElementById('recoText');
+  if(g===null){reco.textContent="평가단 점수를 입력하면 종합 평균과 판정 집계에 따라 권고가 자동 갱신됩니다.";}
+  else if(g>=3.5&&vr===0){reco.innerHTML="종합 평균 <b>"+g.toFixed(2)+"</b>(합격선 3.5 이상)·보류 0 → <b>도입 권고</b>. 보완 항목은 4-1 표준화에 반영.";}
+  else if(g>=3.5){reco.innerHTML="종합 평균 <b>"+g.toFixed(2)+"</b>이나 보류 의견 "+vr+"건 → <b>보완 후 재검토</b> 검토 필요.";}
+  else{reco.innerHTML="종합 평균 <b>"+g.toFixed(2)+"</b>(합격선 미만) → <b>보완 후 재검토 또는 보류</b>.";}
 }
-document.addEventListener("DOMContentLoaded",renderEvalRows);
+document.addEventListener("DOMContentLoaded",renderMatrix);
 </script>
 <script>
 /*__DOC_TOOLBAR_JS__*/

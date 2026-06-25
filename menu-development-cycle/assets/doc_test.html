@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{브랜드명}}_{{메뉴명}}_테스트기록지</title>
+<style>
+:root{--ink:#1f2733;--muted:#6b7280;--line:#d8dee5;--brand:#102a43;--brand-soft:#e7edf4;--accent:#c8a24a;
+  --hl:#dbeafe;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--up:#15803d;--down:#b91c1c;}
+*{box-sizing:border-box;}
+body{margin:0;background:#5a6470;color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7;font-size:14px;}
+.doc-toolbar{position:sticky;top:0;z-index:50;background:#1f2733;display:flex;gap:8px;
+  justify-content:flex-end;padding:10px 18px;box-shadow:0 2px 8px rgba(0,0,0,.3);}
+.dt-btn{font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;border:1px solid #44505e;
+  background:#2b3543;color:#e5e9ef;cursor:pointer;}
+.dt-btn:hover{background:#36424f;} .dt-btn.primary{background:var(--accent);color:#1f2733;border-color:var(--accent);}
+
+.doc-body{max-width:21cm;margin:24px auto;}
+.doc-sheet{background:#fff;width:21cm;min-height:29.7cm;margin:0 auto 18px;padding:2cm;
+  box-shadow:0 4px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;}
+.sheet-content{flex:1;}
+.doc-head{border-bottom:3px solid var(--brand);padding-bottom:14px;margin-bottom:22px;}
+.doc-head .eyebrow{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800;text-transform:uppercase;}
+.doc-head h1{margin:6px 0 8px;font-size:24px;font-weight:900;color:var(--brand);letter-spacing:-.02em;}
+.doc-head .meta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12px;color:var(--muted);}
+.doc-head .meta b{color:var(--ink);}
+h2.sec{font-size:17px;font-weight:900;color:var(--brand);margin:24px 0 12px;
+  padding:8px 12px;background:var(--brand-soft);border-left:5px solid var(--brand);border-radius:0 6px 6px 0;}
+h3.sub{font-size:14px;font-weight:800;color:var(--ink);margin:16px 0 8px;display:flex;align-items:center;gap:7px;}
+h3.sub::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;}
+h4{margin:10px 0 6px;font-size:12.5px;color:var(--brand);}
+p{margin:8px 0;} .muted{color:var(--muted);font-size:12.5px;}
+ul.clean{margin:8px 0;padding-left:20px;} ul.clean li{margin-bottom:5px;}
+.callout{background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid var(--accent);
+  border-radius:0 8px 8px 0;padding:11px 14px;margin:12px 0;font-size:13px;}
+.callout .lbl{font-size:11px;font-weight:800;color:#b45309;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;}
+
+.rc-add-btn{background:var(--brand);color:#fff;border:none;border-radius:6px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;}
+.round-block{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;}
+.round-head{background:#0b1f33;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;}
+.round-head .rno{font-size:14px;font-weight:800;}
+.round-head .verdict{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;}
+.v-pass{background:#dcfce7;color:#14532d;} .v-fail{background:#fee2e2;color:#7f1d1d;} .v-cond{background:#fef3c7;color:#92400e;}
+.round-body{padding:14px 16px;}
+.rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;margin-bottom:10px;}
+.rb-kv{background:#f8faf8;border:1px solid var(--line);border-radius:8px;padding:8px 11px;}
+.rb-kv .k{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:2px;}
+
+/* 식재료 목록 */
+table.ing{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0;}
+table.ing th,table.ing td{border:1px solid var(--line);padding:5px 7px;text-align:left;}
+table.ing th{background:var(--brand-soft);color:var(--brand);font-weight:700;}
+table.ing td.r{text-align:right;font-variant-numeric:tabular-nums;}
+table.ing input.nm{width:100%;border:none;background:transparent;font-size:12px;}
+table.ing input.num{width:70px;border:1px solid var(--line);border-radius:5px;padding:3px 5px;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;}
+.rc-del{background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;width:22px;height:22px;cursor:pointer;font-weight:800;}
+.ing-add{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center;}
+.ing-add input{padding:4px 7px;border:1px solid var(--line);border-radius:6px;font-size:12px;}
+.del-note{margin-top:6px;font-size:11.5px;color:var(--bad);background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:5px 9px;}
+
+/* diff 배지 */
+.dg{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;}
+.dg.same{background:#f3f4f6;color:#6b7280;} .dg.new{background:#e0e7ff;color:#3730a3;}
+.dg.add{background:#dcfce7;color:#14532d;} .dg.chg{background:#fef3c7;color:#92400e;} .dg.del{background:#fee2e2;color:#b91c1c;}
+
+/* 조리방법 단계 */
+ol.steps{list-style:none;margin:6px 0;padding:0;counter-reset:s;}
+.step-item{border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:9px;background:#fafbfc;}
+.step-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+.step-no{width:22px;height:22px;background:var(--brand);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+textarea.step-text{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12.5px;font-family:inherit;min-height:42px;resize:vertical;}
+.step-photo{display:flex;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap;}
+.step-img{max-width:160px;max-height:120px;border-radius:8px;border:1px solid var(--line);object-fit:cover;}
+.photo-btn{font-size:11.5px;font-weight:700;color:var(--brand);background:#eef2f7;border:1px solid #cdd9e6;border-radius:7px;padding:5px 11px;cursor:pointer;}
+.photo-del{font-size:11px;color:var(--bad);background:none;border:1px solid #fecaca;border-radius:7px;padding:4px 9px;cursor:pointer;}
+
+table.eval{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;}
+table.eval th,table.eval td{border:1px solid var(--line);padding:6px 8px;text-align:center;}
+table.eval th{background:var(--brand-soft);color:var(--brand);font-weight:700;}
+table.eval td.lbl{text-align:left;font-weight:700;background:#fafbfc;}
+.delta-up{color:var(--up);font-weight:700;} .delta-down{color:var(--down);font-weight:700;}
+.status-checks{display:flex;gap:14px;align-items:center;}
+.status-checks label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;cursor:pointer;color:#cbd5e1;}
+.status-checks input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;}
+.status-checks label.on-prog{color:#fdba74;} .status-checks label.on-hold{color:#fbbf24;} .status-checks label.on-done{color:#86efac;}
+.round-del{background:rgba(255,255,255,.12);color:#fca5a5;border:none;border-radius:6px;
+  padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;margin-left:8px;}
+.round-del:hover{background:rgba(248,113,113,.25);}
+.rb-input{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12.5px;font-family:inherit;}
+textarea.rb-input{min-height:46px;resize:vertical;}
+.eval input.sc{width:46px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:3px;font-size:12px;}
+.imp-row{display:flex;gap:6px;margin-bottom:5px;}
+.imp-row input{flex:1;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12.5px;}
+.imp-row button{background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;width:26px;cursor:pointer;font-weight:800;}
+.imp-add-btn{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;}
+
+/* 누적 이력 */
+.hist-row{display:flex;gap:10px;border-bottom:1px dashed var(--line);padding:7px 0;font-size:12.5px;}
+.hist-no{flex:none;width:42px;font-weight:800;color:var(--brand);}
+.hist-body{flex:1;}
+.hist-acc{border:1px solid var(--line);border-radius:9px;margin-bottom:8px;overflow:hidden;}
+.hist-acc summary{cursor:pointer;padding:9px 13px;font-weight:800;font-size:13px;color:var(--brand);background:var(--brand-soft);}
+.hist-acc .acc-body{padding:11px 13px;}
+.hist-acc .acc-body ol{margin:4px 0;padding-left:18px;font-size:12.5px;}
+.hist-img{max-width:140px;max-height:100px;border-radius:6px;border:1px solid var(--line);margin-top:4px;}
+
+.pagefoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--muted);display:flex;justify-content:space-between;}
+
+@media print{
+  body{background:#fff;} .doc-toolbar{display:none!important;}
+  .doc-body{margin:0;max-width:none;}
+  .doc-sheet{box-shadow:none;margin:0;width:auto;min-height:auto;padding:0;page-break-after:always;}
+  .doc-sheet:last-child{page-break-after:auto;} @page{size:A4;margin:1.6cm;}
+  .hist-acc[open] .acc-body,.hist-acc .acc-body{display:block;}
+  details>summary{list-style:none;}
+}
+@media(max-width:22cm){.doc-sheet{width:auto;padding:1.2cm;}.rb-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div id="docToolbar"></div>
+<div class="doc-body">
+
+<!-- ───────── PAGE 1: 테스트 개요 ───────── -->
+<section class="doc-sheet">
+  <div class="sheet-content">
+    <div class="doc-head">
+      <div class="eyebrow">시제품 테스트 기록지 · 인생푸드 메뉴개발팀</div>
+      <h1>{{메뉴명}} 테스트 기록지</h1>
+      <div class="meta">
+        <span><b>브랜드</b> {{브랜드명}}</span>
+        <span><b>작성일</b> {{작성일}}</span>
+        <span><b>작성</b> 메뉴개발팀장</span>
+        <span><b>문서</b> 1 / 3</span>
+      </div>
+    </div>
+
+    <h2 class="sec">1. 테스트 개요</h2>
+    <div class="callout" style="background:var(--brand-soft);border-color:#bcd0e2;border-left-color:var(--brand)">
+      <div class="lbl" style="color:var(--brand)">테스트 대상</div>
+      <div>{{테스트 대상 — 선택·확정 설계안, 목표가·원가율}}</div>
+    </div>
+    <h3 class="sub">평가 기준</h3>
+    <ul class="clean">
+      <li>관능 5점 척도(1=매우 미흡 · 5=매우 우수), 평가자 3인 이상 권장.</li>
+      <li>항목: 맛(간·감칠맛) · 식감·텍스처 · 향 · 외관·플레이팅 · 전체 만족도.</li>
+      <li>각 회차마다 <b>식재료 목록(중량·용량)</b>과 <b>조리방법(사진 포함)</b>을 기록하면 직전 회차와 자동 비교됩니다.</li>
+    </ul>
+    <p class="muted">※ 회차는 1차완성까지 누적합니다. 어느 회차든 <b>[1차완성]</b>을 체크하면 시제품이 대략 완성된 것으로 보고 <b>2-2 원가·수율 검토</b>로 진행합니다.</p>
+  </div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 테스트 기록지</span><span>1 / 3</span></div>
+</section>
+
+<!-- ───────── PAGE 2: 회차별 테스트 기록 ───────── -->
+<section class="doc-sheet">
+  <div class="sheet-content">
+    <h2 class="sec">2. 회차별 테스트 기록 (누적 · 식재료·조리방법·관능)</h2>
+    <p class="muted">‘＋ 회차 추가’ 시 직전 회차의 식재료·조리방법이 복사되어 시작되므로, 바꾼 부분만 수정하면 <b>직전 대비 변경(추가·삭제·증감)</b>이 자동 표시됩니다.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0">
+      <button class="rc-add-btn" id="addRoundBtn">＋ 회차 추가</button>
+      <span class="muted" id="roundCountLabel">총 0회차</span>
+    </div>
+    <div id="roundList"></div>
+    <div class="callout" id="readyGate" style="display:none;background:#f0fdf4;border-color:#bbf7d0;border-left-color:var(--ok)">
+      <div class="lbl" style="color:var(--ok)">✅ 1차완성 체크됨 — 다음 단계 준비</div>
+      <div>시제품이 대략 개발되었습니다. <b>2-2 원가·수율 검토</b>로 진행하세요.</div>
+    </div>
+  </div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 테스트 기록지</span><span>2 / 3</span></div>
+</section>
+
+<!-- ───────── PAGE 3: 누적 이력 ───────── -->
+<section class="doc-sheet">
+  <div class="sheet-content">
+    <h2 class="sec">3. 식재료 변경 이력 (1회차 → 완성, 누적)</h2>
+    <div id="ingHistory"></div>
+
+    <h2 class="sec">4. 회차별 레시피 이력 (펼쳐보기)</h2>
+    <p class="muted">각 회차의 확정 레시피(식재료·조리방법·사진)를 접은 상태로 누적합니다. 제목을 클릭하면 펼쳐집니다.</p>
+    <div id="recipeHistory"></div>
+  </div>
+  <div class="pagefoot"><span>{{브랜드명}} · {{메뉴명}} 테스트 기록지</span><span>3 / 3</span></div>
+</section>
+
+</div><!-- /doc-body -->
+
+<script>
+/* ── 회차 누적 시스템 (식재료·조리방법·사진·diff·이력) ── */
+var ROUNDS=[];
+var EVAL_ITEMS=["맛(간·감칠맛)","식감·텍스처","향","외관·플레이팅","전체 만족도"];
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function cpIngs(a){return (a||[]).map(function(x){return {name:x.name,w:x.w,v:x.v};});}
+function cpSteps(a){return (a||[]).map(function(x){return {text:x.text,photo:x.photo||""};});}
+function blankRound(no,prev){
+  return {no:no,status:"prog",date:"",purpose:"",panel:"",plan:"{{기본설계안}}",intent:"",
+    scores:EVAL_ITEMS.map(function(){return["","",""];}), imps:[""],
+    ings: prev?cpIngs(prev.ings):[{name:"",w:"",v:""}],
+    steps: prev?cpSteps(prev.steps):[{text:"",photo:""}]};
+}
+function avg(arr){var v=arr.map(parseFloat).filter(function(x){return!isNaN(x);});return v.length?(v.reduce(function(a,b){return a+b;},0)/v.length):null;}
+function findIng(arr,name){name=(name||"").trim();if(!name)return null;for(var i=0;i<arr.length;i++){if((arr[i].name||"").trim()===name)return arr[i];}return null;}
+function ingBadge(g,prev){
+  if(!prev) return '<span class="dg new">최초</span>';
+  var p=findIng(prev.ings,g.name); if(!p) return '<span class="dg add">추가</span>';
+  var cw=parseFloat(g.w)||0,pw=parseFloat(p.w)||0,cv=parseFloat(g.v)||0,pv=parseFloat(p.v)||0,d=[];
+  if(cw!==pw) d.push((cw>pw?'▲':'▼')+'중량 '+(cw-pw>0?'+':'')+(cw-pw)+'g');
+  if(cv!==pv) d.push((cv>pv?'▲':'▼')+'용량 '+(cv-pv>0?'+':'')+(cv-pv)+'ml');
+  return d.length?'<span class="dg chg">'+d.join(' · ')+'</span>':'<span class="dg same">유지</span>';
+}
+function delIngs(r,prev){if(!prev)return[];return prev.ings.filter(function(p){return (p.name||"").trim() && !findIng(r.ings,p.name);});}
+function stepBadge(st,idx,prev){
+  if(!prev) return idx===0?'<span class="dg new">최초</span>':'';
+  var ps=prev.steps||[];
+  if(idx>=ps.length) return '<span class="dg add">신규 단계</span>';
+  return ((ps[idx].text||'').trim()!==(st.text||'').trim())?'<span class="dg chg">변경</span>':'<span class="dg same">유지</span>';
+}
+function renderRounds(){
+  var list=document.getElementById("roundList"); if(!list)return; list.innerHTML="";
+  ROUNDS.forEach(function(r,ri){
+    var prev=ri>0?ROUNDS[ri-1]:null;
+    var verTxt=r.status==="done"?"1차완성":(r.status==="hold"?"보류":"진행중");
+    var verCls=r.status==="done"?"v-pass":"v-cond";
+    // 식재료
+    var igRows=r.ings.map(function(g,gi){return '<tr>'
+      +'<td><input class="nm" value="'+esc(g.name)+'" data-r="'+ri+'" data-ig="'+gi+'" data-igf="name" placeholder="재료명"></td>'
+      +'<td class="r"><input class="num" type="number" min="0" step="any" value="'+g.w+'" data-r="'+ri+'" data-ig="'+gi+'" data-igf="w"></td>'
+      +'<td class="r"><input class="num" type="number" min="0" step="any" value="'+g.v+'" data-r="'+ri+'" data-ig="'+gi+'" data-igf="v"></td>'
+      +'<td>'+ingBadge(g,prev)+'</td>'
+      +'<td><button class="rc-del" data-r="'+ri+'" data-igdel="'+gi+'">×</button></td></tr>';}).join("");
+    var del=delIngs(r,prev);
+    var delNote=del.length?'<div class="del-note">직전 회차 대비 삭제: '+del.map(function(d){return esc(d.name);}).join(', ')+'</div>':'';
+    // 조리방법
+    var stItems=r.steps.map(function(st,si){return '<li class="step-item">'
+      +'<div class="step-top"><span class="step-no">'+(si+1)+'</span>'+stepBadge(st,si,prev)
+      +'<button class="rc-del" data-r="'+ri+'" data-stdel="'+si+'" style="margin-left:auto">×</button></div>'
+      +'<textarea class="step-text" data-r="'+ri+'" data-st="'+si+'" data-stf="text" placeholder="조리 단계 설명">'+esc(st.text)+'</textarea>'
+      +'<div class="step-photo">'+(st.photo?'<img class="step-img" src="'+st.photo+'">':'')
+      +'<label class="photo-btn">📷 사진 '+(st.photo?'변경':'추가')+'<input type="file" accept="image/*" style="display:none" data-r="'+ri+'" data-photo="'+si+'"></label>'
+      +(st.photo?'<button class="photo-del" data-r="'+ri+'" data-photodel="'+si+'">사진 삭제</button>':'')+'</div></li>';}).join("");
+    // 관능
+    var evRows=EVAL_ITEMS.map(function(item,ii){
+      var a=avg(r.scores[ii]),pa=prev?avg(prev.scores[ii]):null,delta="—";
+      if(a!=null&&pa!=null){var dd=a-pa;var cls=dd>0?"delta-up":(dd<0?"delta-down":"");delta='<span class="'+cls+'">'+(dd>0?"▲ ":(dd<0?"▼ ":""))+Math.abs(dd).toFixed(1)+'</span>';}
+      var inp=r.scores[ii].map(function(s,si){return '<td><input class="sc" type="number" min="0" max="5" step="0.1" value="'+s+'" data-r="'+ri+'" data-it="'+ii+'" data-sc="'+si+'"></td>';}).join("");
+      return '<tr><td class="lbl">'+item+'</td>'+inp+'<td>'+(a!=null?a.toFixed(1):"-")+'</td><td>'+delta+'</td></tr>';}).join("");
+    var imps=r.imps.map(function(t,ii){return '<div class="imp-row"><input value="'+esc(t)+'" placeholder="개선 필요 사항 / 다음 회차 액션" data-r="'+ri+'" data-imp="'+ii+'"><button data-r="'+ri+'" data-impdel="'+ii+'">×</button></div>';}).join("");
+    var intentBlock=prev?('<div class="rb-kv" style="margin-bottom:10px"><div class="k">이번 회차 변경 의도 (직전 '+prev.no+'차 개선점 반영)</div><textarea class="rb-input" data-r="'+ri+'" data-f="intent" placeholder="예: 1차 짠맛 강해 간장 10% 감량">'+esc(r.intent)+'</textarea></div>'):"";
+    list.insertAdjacentHTML("beforeend",
+      '<div class="round-block"><div class="round-head"><span class="rno">🧪 '+r.no+'차 테스트</span>'
+      +'<div style="display:flex;align-items:center;gap:10px"><span class="verdict '+verCls+'">'+verTxt+'</span>'
+      +'<div class="status-checks">'
+        +'<label class="'+(r.status==="prog"?"on-prog":"")+'"><input type="radio" name="st'+ri+'" '+(r.status==="prog"?"checked":"")+' data-r="'+ri+'" data-st="prog">진행중</label>'
+        +'<label class="'+(r.status==="hold"?"on-hold":"")+'"><input type="radio" name="st'+ri+'" '+(r.status==="hold"?"checked":"")+' data-r="'+ri+'" data-st="hold">보류</label>'
+        +'<label class="'+(r.status==="done"?"on-done":"")+'"><input type="radio" name="st'+ri+'" '+(r.status==="done"?"checked":"")+' data-r="'+ri+'" data-st="done">1차완성</label></div>'
+      +'<button class="round-del" data-rdel="'+ri+'">삭제</button></div></div>'
+      +'<div class="round-body">'+intentBlock
+      +'<div class="rb-grid">'
+        +'<div class="rb-kv"><div class="k">테스트 일자</div><input class="rb-input" type="date" data-r="'+ri+'" data-f="date" value="'+r.date+'"></div>'
+        +'<div class="rb-kv"><div class="k">테스트 목적</div><input class="rb-input" data-r="'+ri+'" data-f="purpose" value="'+esc(r.purpose)+'" placeholder="예: 양념 농도 검증"></div>'
+        +'<div class="rb-kv"><div class="k">참석자(평가자)</div><input class="rb-input" data-r="'+ri+'" data-f="panel" value="'+esc(r.panel)+'" placeholder="예: 팀장·팀원·조리장"></div>'
+        +'<div class="rb-kv"><div class="k">적용 설계안</div><input class="rb-input" data-r="'+ri+'" data-f="plan" value="'+esc(r.plan)+'"></div></div>'
+      +'<h3 class="sub">🥘 조리정보 — 식재료 목록 (직전 회차 대비)</h3>'
+      +'<table class="ing"><thead><tr><th>재료명</th><th class="r">중량(g)</th><th class="r">용량(ml)</th><th>직전 대비</th><th></th></tr></thead><tbody>'+igRows+'</tbody></table>'
+      +'<div class="ing-add"><input class="nm-new" placeholder="재료명" style="flex:1;min-width:120px" data-r="'+ri+'" data-addig="name"><input type="number" placeholder="중량g" style="width:80px" data-r="'+ri+'" data-addig="w"><input type="number" placeholder="용량ml" style="width:80px" data-r="'+ri+'" data-addig="v"><button class="rc-add-btn" data-r="'+ri+'" data-addig="go">+ 재료 추가</button></div>'+delNote
+      +'<h3 class="sub">👨‍🍳 조리방법 (직전 회차 대비 · 사진 첨부)</h3>'
+      +'<ol class="steps">'+stItems+'</ol>'
+      +'<button class="rc-add-btn" data-addst="'+ri+'">＋ 단계 추가</button>'
+      +'<h3 class="sub">관능 평가 (5점 척도 · 평가자별 · 직전 대비)</h3>'
+      +'<table class="eval"><thead><tr><th>항목</th><th>평가자1</th><th>평가자2</th><th>평가자3</th><th>평균</th><th>직전 대비</th></tr></thead><tbody>'+evRows+'</tbody></table>'
+      +'<h3 class="sub">🔧 개선 필요 사항 → 다음 회차 액션</h3>'+imps
+      +'<button class="imp-add-btn" data-impadd="'+ri+'">＋ 개선점 추가</button>'
+      +'</div></div>');
+  });
+  document.getElementById("roundCountLabel").textContent="총 "+ROUNDS.length+"회차";
+  document.getElementById("readyGate").style.display=ROUNDS.some(function(r){return r.status==="done";})?"block":"none";
+  renderIngHistory(); renderRecipeHistory(); bindRounds();
+}
+function renderIngHistory(){
+  var el=document.getElementById("ingHistory"); if(!el)return;
+  if(!ROUNDS.length){el.innerHTML='<p class="muted">회차가 없습니다.</p>';return;}
+  var html="";
+  ROUNDS.forEach(function(r,ri){
+    var prev=ri>0?ROUNDS[ri-1]:null,lines=[];
+    if(!prev){
+      var n=r.ings.filter(function(g){return (g.name||"").trim();}).map(function(g){return esc(g.name)+' ('+(g.w||0)+'g'+(g.v?(' / '+g.v+'ml'):'')+')';});
+      lines.push('<b>최초 등록</b> — '+(n.length?n.join(', '):'(미입력)'));
+    }else{
+      r.ings.forEach(function(g){
+        if(!(g.name||"").trim())return; var p=findIng(prev.ings,g.name);
+        if(!p){lines.push('<span class="dg add">추가</span> '+esc(g.name)+' ('+(g.w||0)+'g'+(g.v?(' / '+g.v+'ml'):'')+')');}
+        else{var cw=parseFloat(g.w)||0,pw=parseFloat(p.w)||0,cv=parseFloat(g.v)||0,pv=parseFloat(p.v)||0;
+          if(cw!==pw||cv!==pv){var d=[];if(cw!==pw)d.push('중량 '+pw+'→'+cw+'g');if(cv!==pv)d.push('용량 '+pv+'→'+cv+'ml');
+            lines.push('<span class="dg chg">변경</span> '+esc(g.name)+' ('+d.join(', ')+')');}}
+      });
+      delIngs(r,prev).forEach(function(d){lines.push('<span class="dg del">삭제</span> '+esc(d.name));});
+      if(!lines.length)lines.push('<span class="muted">식재료 변경 없음</span>');
+    }
+    html+='<div class="hist-row"><div class="hist-no">'+r.no+'차</div><div class="hist-body">'+lines.join('<br>')+'</div></div>';
+  });
+  el.innerHTML=html;
+}
+function renderRecipeHistory(){
+  var el=document.getElementById("recipeHistory"); if(!el)return;
+  if(!ROUNDS.length){el.innerHTML='<p class="muted">회차가 없습니다.</p>';return;}
+  var html="";
+  ROUNDS.forEach(function(r){
+    var ig=r.ings.filter(function(g){return (g.name||"").trim();}).map(function(g){return '<tr><td>'+esc(g.name)+'</td><td class="r">'+(g.w||0)+'g</td><td class="r">'+(g.v?g.v+'ml':'-')+'</td></tr>';}).join("")||'<tr><td colspan="3" class="muted">식재료 미입력</td></tr>';
+    var st=r.steps.filter(function(s){return (s.text||"").trim()||s.photo;}).map(function(s){return '<li>'+esc(s.text)+(s.photo?'<br><img class="hist-img" src="'+s.photo+'">':'')+'</li>';}).join("")||'<li class="muted">조리방법 미입력</li>';
+    var stat=r.status==="done"?"1차완성":(r.status==="hold"?"보류":"진행중");
+    html+='<details class="hist-acc"><summary>'+r.no+'차 레시피 · '+stat+'</summary><div class="acc-body">'
+      +'<table class="ing"><thead><tr><th>재료명</th><th class="r">중량</th><th class="r">용량</th></tr></thead><tbody>'+ig+'</tbody></table>'
+      +'<h4>조리방법</h4><ol>'+st+'</ol></div></details>';
+  });
+  el.innerHTML=html;
+}
+function bindRounds(){
+  // 회차 메타(포커스 유지: input은 모델만, blur 시 재렌더)
+  document.querySelectorAll('#roundList [data-f]').forEach(function(el){
+    el.addEventListener("input",function(e){ROUNDS[+e.target.dataset.r][e.target.dataset.f]=e.target.value;});
+  });
+  // 상태
+  document.querySelectorAll('[data-st]').forEach(function(el){
+    el.addEventListener("change",function(e){ROUNDS[+e.target.dataset.r].status=e.target.dataset.st;renderRounds();});
+  });
+  // 식재료 편집
+  document.querySelectorAll('[data-igf]').forEach(function(el){
+    el.addEventListener("input",function(e){ROUNDS[+e.target.dataset.r].ings[+e.target.dataset.ig][e.target.dataset.igf]=e.target.value;});
+    el.addEventListener("change",renderRounds);
+  });
+  document.querySelectorAll('[data-igdel]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS[+e.target.dataset.r].ings.splice(+e.target.dataset.igdel,1);renderRounds();});
+  });
+  document.querySelectorAll('[data-addig="go"]').forEach(function(b){
+    b.addEventListener("click",function(e){var ri=+e.target.dataset.r;var box=e.target.parentElement;
+      var nm=box.querySelector('[data-addig="name"]').value.trim();var w=box.querySelector('[data-addig="w"]').value;var v=box.querySelector('[data-addig="v"]').value;
+      if(!nm)return;ROUNDS[ri].ings.push({name:nm,w:w,v:v});renderRounds();});
+  });
+  // 조리방법
+  document.querySelectorAll('[data-stf]').forEach(function(el){
+    el.addEventListener("input",function(e){ROUNDS[+e.target.dataset.r].steps[+e.target.dataset.st][e.target.dataset.stf]=e.target.value;});
+    el.addEventListener("change",renderRounds);
+  });
+  document.querySelectorAll('[data-stdel]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS[+e.target.dataset.r].steps.splice(+e.target.dataset.stdel,1);renderRounds();});
+  });
+  document.querySelectorAll('[data-addst]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS[+e.target.dataset.addst].steps.push({text:"",photo:""});renderRounds();});
+  });
+  document.querySelectorAll('[data-photo]').forEach(function(inp){
+    inp.addEventListener("change",function(e){var ri=+e.target.dataset.r,si=+e.target.dataset.photo,f=e.target.files[0];if(!f)return;
+      var rd=new FileReader();rd.onload=function(ev){ROUNDS[ri].steps[si].photo=ev.target.result;renderRounds();};rd.readAsDataURL(f);});
+  });
+  document.querySelectorAll('[data-photodel]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS[+e.target.dataset.r].steps[+e.target.dataset.photodel].photo="";renderRounds();});
+  });
+  // 관능
+  document.querySelectorAll('.sc').forEach(function(el){
+    el.addEventListener("input",function(e){ROUNDS[+e.target.dataset.r].scores[+e.target.dataset.it][+e.target.dataset.sc]=e.target.value;});
+    el.addEventListener("change",renderRounds);
+  });
+  // 개선점
+  document.querySelectorAll('[data-imp]').forEach(function(el){
+    el.addEventListener("input",function(e){ROUNDS[+e.target.dataset.r].imps[+e.target.dataset.imp]=e.target.value;});
+  });
+  document.querySelectorAll('[data-impadd]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS[+e.target.dataset.impadd].imps.push("");renderRounds();});
+  });
+  document.querySelectorAll('[data-impdel]').forEach(function(b){
+    b.addEventListener("click",function(e){var ri=+e.target.dataset.r;ROUNDS[ri].imps.splice(+e.target.dataset.impdel,1);if(!ROUNDS[ri].imps.length)ROUNDS[ri].imps=[""];renderRounds();});
+  });
+  document.querySelectorAll('[data-rdel]').forEach(function(b){
+    b.addEventListener("click",function(e){ROUNDS.splice(+e.target.dataset.rdel,1);ROUNDS.forEach(function(r,i){r.no=i+1;});renderRounds();});
+  });
+}
+function addRound(){var prev=ROUNDS.length?ROUNDS[ROUNDS.length-1]:null;ROUNDS.push(blankRound(ROUNDS.length+1,prev));renderRounds();}
+document.addEventListener("DOMContentLoaded",function(){
+  var btn=document.getElementById("addRoundBtn"); if(btn) btn.addEventListener("click",addRound);
+  addRound();
+});
+</script>
+<script>
+/*__DOC_TOOLBAR_JS__*/
+</script>
+</body>
+</html>

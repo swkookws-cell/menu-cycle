@@ -25,17 +25,39 @@ PHASE_OF = {  # 스테이지 → 페이즈
     "4-1":4,"4-2":4,"5-1":5,"5-2":5,"6-1":6,
 }
 ORDER = ["1-1","2-1","2-2","3-1","3-2","4-1","4-2","5-1","5-2","6-1"]
+NAMES = {  # 진행 타임라인 표기명
+    "1-1":"컨셉기획","2-1":"시제품","2-2":"원가검토","3-1":"경영진시연","3-2":"도입게이트",
+    "4-1":"레시피표준화","4-2":"매뉴얼화","5-1":"매장교육","5-2":"메뉴도입","6-1":"출시후점검",
+}
 
 def read(p):
     with open(p, encoding="utf-8") as f:
         return f.read()
+
+def build_progress(stages):
+    """완료 스테이지에 따라 진행 타임라인(.progress-track 내부)을 생성.
+    포함된 스테이지 중 마지막=active(현재 작업), 이전=done(녹색), 미포함=pending(점선).
+    커넥터는 왼쪽 스테이지가 포함(완료/진행)되면 done."""
+    done = set(stages)
+    active = stages[-1] if stages else None
+    parts = []
+    for i, s in enumerate(ORDER):
+        if i > 0:
+            conn = "prog-connector done" if ORDER[i-1] in done else "prog-connector"
+            parts.append(f'<div class="{conn}"></div>')
+        cls = "prog-node active" if s == active else ("prog-node done" if s in done else "prog-node pending")
+        parts.append(
+            f'<div class="prog-stage"><div class="{cls}" onclick="scrollToStage(\'stage-{s}\')">'
+            f'<div class="prog-dot">{i+1}</div><div class="prog-name">{NAMES[s]}</div></div></div>'
+        )
+    return "\n    ".join(parts)
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
     ap.add_argument("--frag-dir", default=os.path.join(here, "fragments"))
     ap.add_argument("--shell", default=os.path.join(here, "_shell.html"))
-    ap.add_argument("--out", default=os.path.join(here, "merged.html"))
+    ap.add_argument("--out", default=os.path.join(os.getcwd(), "merged.html"))
     ap.add_argument("--stages", default="")
     args = ap.parse_args()
 
@@ -66,6 +88,9 @@ def main():
     tb_path = os.path.join(here, "doc_toolbar.js")
     if os.path.exists(tb_path) and "/*__DOC_TOOLBAR_JS__*/" in shell:
         shell = shell.replace("/*__DOC_TOOLBAR_JS__*/", read(tb_path))
+    # 진행 타임라인 자동 생성 (완료 스테이지 반영). 마커 없으면 건너뜀(구버전 호환)
+    if "<!-- @@PROGRESS_TRACK@@ -->" in shell:
+        shell = shell.replace("<!-- @@PROGRESS_TRACK@@ -->", build_progress(stages))
     body = "\n".join(blocks)
     # @@STAGES@@ 주석 자리에 삽입
     merged = re.sub(r"<!--\s*@@STAGES@@.*?-->", body, shell, count=1, flags=re.S)

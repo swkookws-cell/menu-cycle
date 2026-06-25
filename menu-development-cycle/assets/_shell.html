@@ -21,10 +21,10 @@
 <style>
 :root{
   --bg:#f4f5f7; --card:#ffffff; --ink:#1f2733; --muted:#6b7280;
-  --line:#e5e7eb; --brand:#16432f; --brand-soft:#e8f0ea; --accent:#c8a24a;
+  --line:#e5e7eb; --brand:#102a43; --brand-soft:#e7edf4; --accent:#c8a24a;
   --ok:#15803d; --warn:#b45309; --bad:#b91c1c; --info:#1d4ed8;
   --shadow:0 1px 4px rgba(0,0,0,.09);
-  --stage1:#16432f; --stage2:#1a5c8a; --stage3:#7c3aed;
+  --stage1:#102a43; --stage2:#1a5c8a; --stage3:#7c3aed;
   --stage4:#b45309; --stage5:#065f46; --stage6:#9d174d;
 }
 *{box-sizing:border-box;}
@@ -148,6 +148,18 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .persona-text{font-size:13.5px;line-height:1.7;}
 .persona-text .diag{font-weight:700;color:var(--ink);}
 .persona-text .sugg{color:var(--muted);}
+/* ── PERSONA DISCUSSION (요약 + 전체 논의 펼치기) ── */
+.disc-summary{font-size:13px;color:#374151;background:#f8faf8;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;}
+details.disc-rounds{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:6px;}
+details.disc-rounds>summary{cursor:pointer;list-style:none;padding:9px 13px;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);}
+details.disc-rounds>summary::-webkit-details-marker{display:none;}
+details.disc-rounds>summary::after{content:" ▾";float:right;}
+details.disc-rounds[open]>summary::after{content:" ▴";}
+details.disc-rounds[open]>summary{border-bottom:1px solid var(--line);}
+.disc-round{padding:11px 13px;border-bottom:1px dashed var(--line);}
+.disc-round:last-child{border-bottom:none;}
+.dr-label{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:7px;text-transform:uppercase;}
+@media print{details.disc-rounds[open]>summary::after,details.disc-rounds>summary::after{content:"";}details.disc-rounds .disc-round{display:block;}}
 
 /* ── SCORE TABLE ── */
 .score-table-wrap{margin-top:14px;}
@@ -332,11 +344,11 @@ table.rc-tbl td.r{text-align:right;font-variant-numeric:tabular-nums;}
 @media(max-width:640px){.doc-link-grid{grid-template-columns:1fr;}}
 
 /* ── CYCLE TOOLBAR (저장·인쇄) ── */
-.cyc-toolbar{position:sticky;top:0;z-index:200;background:#0d2419;display:flex;gap:8px;
+.cyc-toolbar{position:sticky;top:0;z-index:200;background:#0a1b2e;display:flex;gap:8px;
   justify-content:flex-end;padding:9px 18px;box-shadow:0 2px 8px rgba(0,0,0,.25);}
 .cyc-toolbar .dt-btn{font-size:13px;font-weight:700;padding:7px 13px;border-radius:8px;
-  border:1px solid #2f5142;background:#16432f;color:#e8f0ea;cursor:pointer;}
-.cyc-toolbar .dt-btn:hover{background:#1d5840;}
+  border:1px solid #24405f;background:#102a43;color:#e7edf4;cursor:pointer;}
+.cyc-toolbar .dt-btn:hover{background:#1d3a5f;}
 .cyc-toolbar .dt-btn.primary{background:var(--accent);color:#1f2733;border-color:var(--accent);}
 .progress-wrap{top:42px;}
 
@@ -378,25 +390,7 @@ table.rc-tbl td.r{text-align:right;font-variant-numeric:tabular-nums;}
 <div class="progress-wrap">
   <div class="progress-label">개발 사이클 진행 현황</div>
   <div class="progress-track">
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-1-1')"><div class="prog-dot">1</div><div class="prog-name">컨셉기획</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-2-1')"><div class="prog-dot">2</div><div class="prog-name">시제품</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-2-2')"><div class="prog-dot">3</div><div class="prog-name">원가검토</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-3-1')"><div class="prog-dot">4</div><div class="prog-name">경영진시연</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-3-2')"><div class="prog-dot">5</div><div class="prog-name">도입게이트</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-4-1')"><div class="prog-dot">6</div><div class="prog-name">레시피표준화</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-4-2')"><div class="prog-dot">7</div><div class="prog-name">매뉴얼화</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-5-1')"><div class="prog-dot">8</div><div class="prog-name">매장교육</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node done" onclick="scrollToStage('stage-5-2')"><div class="prog-dot">9</div><div class="prog-name">메뉴도입</div></div></div>
-    <div class="prog-connector done"></div>
-    <div class="prog-stage"><div class="prog-node active" onclick="scrollToStage('stage-6-1')"><div class="prog-dot">10</div><div class="prog-name">출시후점검</div></div></div>
+    <!-- @@PROGRESS_TRACK@@ -->
   </div>
 </div>
 
